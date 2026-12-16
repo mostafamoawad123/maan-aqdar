@@ -1,6 +1,6 @@
 const CACHE_PREFIX = 'maan-aqdar:';
-const CACHE = CACHE_PREFIX + "cdb30f2d51f43b72";
-const ASSETS = ["./","./Cairo-OFL.txt","./icon-192.png","./icon-512.png","./icon-maskable.png","./index-Ctd-Pphv.js","./index-rB_S9Jbo.css","./index.html","./manifest.webmanifest"];
+const CACHE = CACHE_PREFIX + "ed51c6e347d952a2";
+const ASSETS = ["./","./Cairo-OFL.txt","./icon-192.png","./icon-512.png","./icon-maskable.png","./index-BwNhtJp_.js","./index-hhOdsmsE.css","./index.html","./manifest.webmanifest"];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(ASSETS)).then(() => self.skipWaiting()));
 });
