@@ -1,6 +1,6 @@
 const CACHE_PREFIX = 'maan-aqdar:';
-const CACHE = CACHE_PREFIX + "949cf91d0c8cae78";
-const ASSETS = ["./","./Cairo-OFL.txt","./icon-192.png","./icon-512.png","./icon-maskable.png","./index-Bab_CUwn.js","./index-UiMTkHhs.css","./index.html","./manifest.webmanifest"];
+const CACHE = CACHE_PREFIX + "a0ba6f34b8a54bb8";
+const ASSETS = ["./","./Cairo-OFL.txt","./icon-192.png","./icon-512.png","./icon-maskable.png","./index-D1VWG2Py.css","./index-I4UVQYY7.js","./index.html","./manifest.webmanifest"];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(ASSETS)).then(() => self.skipWaiting()));
 });
@@ -11,8 +11,8 @@ self.addEventListener('fetch', event => {
   if(event.request.method !== 'GET' || !event.request.url.startsWith(self.registration.scope)) return;
   event.respondWith(caches.open(CACHE).then(async cache => {
     if (event.request.mode === 'navigate') {
-      try { return await fetch(event.request); } catch { return cache.match('./index.html'); }
+      try { return await fetch(event.request, { cache: 'no-store' }); } catch { return cache.match('./index.html'); }
     }
-    return await cache.match(event.request) || fetch(event.request);
+    return await cache.match(event.request) || fetch(event.request, { cache: 'no-store' });
   }));
 });
